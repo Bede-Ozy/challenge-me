@@ -1,0 +1,212 @@
+[
+  {
+    "id": "dc_001",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What is one book, movie, or song that has influenced your perspective on life?"
+  },
+  {
+    "id": "dc_002",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "If you could ask a crystal ball one thing about your future, what would it be?"
+  },
+  {
+    "id": "dc_003",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What does a perfect, peaceful Sunday look like to you?"
+  },
+  {
+    "id": "dc_004",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Who is someone in your life that you look up to, and why?"
+  },
+  {
+    "id": "dc_005",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What is a skill or hobby you have always wanted to learn but haven't had time for?"
+  },
+  {
+    "id": "dc_006",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Which memory from your past always makes you laugh out loud?"
+  },
+  {
+    "id": "dc_007",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What is your absolute favorite way to unwind after a stressful day?"
+  },
+  {
+    "id": "dc_008",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What is one dream you hope to achieve in the next two years?"
+  },
+  {
+    "id": "dc_009",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "What does 'home' mean to you? Is it a place, a person, or a state of mind?"
+  },
+  {
+    "id": "dc_010",
+    "pack": "deep_conversations",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Do you believe in fate, or do you think we shape our own destinies?"
+  },
+  {
+    "id": "dc_011",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Share a fear or anxiety you rarely talk about with others."
+  },
+  {
+    "id": "dc_012",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "What is the proudest achievement of your life so far?"
+  },
+  {
+    "id": "dc_013",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "What was the most challenging obstacle you overcame during childhood?"
+  },
+  {
+    "id": "dc_014",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "What do you think is your greatest strength, and what is your biggest weakness?"
+  },
+  {
+    "id": "dc_015",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "What is a life lesson you had to learn the hard way?"
+  },
+  {
+    "id": "dc_016",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "If you could change one decision from your past, what would it be and why?"
+  },
+  {
+    "id": "dc_017",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "How do you think your friends or family would describe you in three words?"
+  },
+  {
+    "id": "dc_018",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "What is something you feel is missing in your life right now?"
+  },
+  {
+    "id": "dc_019",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Discuss what a healthy relationship looks like to you."
+  },
+  {
+    "id": "dc_020",
+    "pack": "deep_conversations",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "When was the last time you cried, and what was it about?"
+  },
+  {
+    "id": "dc_021",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Share a secret that you have never shared with anyone else before."
+  },
+  {
+    "id": "dc_022",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What are your core values, and how do they direct your major life choices?"
+  },
+  {
+    "id": "dc_023",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What is one thing about your upbringing that you hope to do differently with your own family?"
+  },
+  {
+    "id": "dc_024",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "How do you handle grief, loss, or major disappointment?"
+  },
+  {
+    "id": "dc_025",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What is your biggest insecurity about our relationship, and how can we work through it?"
+  },
+  {
+    "id": "dc_026",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Discuss your views on spiritual matters, religion, or the afterlife."
+  },
+  {
+    "id": "dc_027",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What do you think is the purpose of your life, and are you currently living it?"
+  },
+  {
+    "id": "dc_028",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "In what ways do you think we have helped each other grow since we met?"
+  },
+  {
+    "id": "dc_029",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What does unconditional love look like to you?"
+  },
+  {
+    "id": "dc_030",
+    "pack": "deep_conversations",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "What is a mistake you made that you are still trying to forgive yourself for?"
+  }
+]

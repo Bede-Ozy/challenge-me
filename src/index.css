@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe4e6;
+  --color-brand-200: #fecdd3;
+  --color-brand-300: #fda4af;
+  --color-brand-400: #fb7185;
+  --color-brand-500: #f43f5e;
+  --color-brand-600: #e11d48;
+  --color-brand-700: #be123c;
+  --color-brand-800: #9f1239;
+  --color-brand-900: #881337;
+
+  --color-romantic-love: #ff5a79;
+  --color-romantic-blush: #ffb3c1;
+  --color-romantic-sweet: #ffe5ec;
+  --color-romantic-gold: #ffb703;
+  --color-romantic-lavender: #c8b6ff;
+  --color-romantic-mint: #b5e2fa;
+  --color-romantic-dark: #1e1b1c;
+
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+
+  --animate-dice-spin: diceSpin 0.8s ease-out;
+  --animate-pop-in: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-sparkle-float: sparkleFloat 1.2s ease-out forwards;
+  --animate-pulse-glow: pulseGlow 2s infinite ease-in-out;
+  --animate-float-slow: floatSlow 4s ease-in-out infinite;
+
+  @keyframes diceSpin {
+    0% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-45deg) scale(0.9); }
+    70% { transform: rotate(720deg) scale(1.15); }
+    100% { transform: rotate(1080deg) scale(1); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes sparkleFloat {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 15px rgba(244, 63, 94, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(244, 63, 94, 0.8); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+body {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.25) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(200, 182, 255, 0.25) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(181, 226, 250, 0.25) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(255, 229, 236, 0.25) 0px, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Premium gradient elements */
+.gradient-love {
+  background: linear-gradient(135deg, #ff5a79 0%, #ff85a1 100%);
+}
+
+.gradient-lavender {
+  background: linear-gradient(135deg, #a78bfa 0%, #c8b6ff 100%);
+}
+
+.gradient-mint {
+  background: linear-gradient(135deg, #0ea5e9 0%, #b5e2fa 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #ffb703 100%);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+}
+
+.gradient-emerald {
+  background: linear-gradient(135deg, #059669 0%, #34d399 100%);
+}
+
+/* Custom shadow utilities */
+.shadow-romantic {
+  box-shadow: 0 10px 25px -5px rgba(255, 90, 121, 0.25), 0 8px 10px -6px rgba(255, 90, 121, 0.15);
+}
+
+.shadow-premium {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* Interactive animations and hover triggers */
+.btn-bounce {
+  transition: transform 0.1s ease-out;
+}
+.btn-bounce:active {
+  transform: scale(0.95);
+}
+
+/* Custom Scrollbar for list overflow */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(229, 229, 229, 0.8);
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(203, 203, 203, 0.8);
+}
+
+/* Duolingo style isometric buttons */
+.iso-button-primary {
+  position: relative;
+  transform: translateY(0);
+  background-color: #ff5a79;
+  color: white;
+  font-weight: 800;
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 0 #d93a58;
+  text-align: center;
+  user-select: none;
+  transition: all 0.1s ease-out;
+}
+
+.iso-button-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #d93a58;
+}
+
+.iso-button-secondary {
+  position: relative;
+  transform: translateY(0);
+  background-color: white;
+  color: #404040;
+  border: 2px solid #e5e5e5;
+  font-weight: 800;
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 0 #e5e5e5;
+  text-align: center;
+  user-select: none;
+  transition: all 0.1s ease-out;
+}
+
+.iso-button-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 #e5e5e5;
+}

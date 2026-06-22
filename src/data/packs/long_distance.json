@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ld_001",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Send a voice note detailing what you did in the last 2 hours."
+  },
+  {
+    "id": "ld_002",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Take a photo of your current view out the window and send it."
+  },
+  {
+    "id": "ld_003",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Send your partner a screenshot of your phone's battery level and home screen layout."
+  },
+  {
+    "id": "ld_004",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Text your partner your current local weather and temperature."
+  },
+  {
+    "id": "ld_005",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Send a selfie holding a piece of paper with a handwritten 'miss you' note."
+  },
+  {
+    "id": "ld_006",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Send a link to a local place (café, park) you want to visit together next time."
+  },
+  {
+    "id": "ld_007",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Ask your partner what they are wearing right now and send a matching description."
+  },
+  {
+    "id": "ld_008",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Send a voice note of you saying 'I love you' in 3 different languages."
+  },
+  {
+    "id": "ld_009",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Share the exact track name you are currently listening to on your streaming app."
+  },
+  {
+    "id": "ld_010",
+    "pack": "long_distance",
+    "difficulty": "easy",
+    "difficultyLabel": "Sooo Easy Baby 😘",
+    "text": "Tell your partner the one scent that always reminds you of them."
+  },
+  {
+    "id": "ld_011",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Order a coffee, dessert, or small meal to be delivered to your partner's house as a surprise."
+  },
+  {
+    "id": "ld_012",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Decide on a recipe you will both cook separately tonight and eat together on a call."
+  },
+  {
+    "id": "ld_013",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Send your partner a photo of your hand, and ask them to match it with a photo of theirs."
+  },
+  {
+    "id": "ld_014",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Share a list of 3 things you plan to do together the next time you meet."
+  },
+  {
+    "id": "ld_015",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Send a voice note reading a passage from your favorite book."
+  },
+  {
+    "id": "ld_016",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Discuss what timezone difference adjustments or schedule syncing you can make to connect better."
+  },
+  {
+    "id": "ld_017",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Both take a photo of the sky at the exact same moment and combine them in a collage."
+  },
+  {
+    "id": "ld_018",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Write down a list of 5 questions you want to ask each other during a video call tonight."
+  },
+  {
+    "id": "ld_019",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Take a photo of a landmark in your city and tell your partner a story about it."
+  },
+  {
+    "id": "ld_020",
+    "pack": "long_distance",
+    "difficulty": "medium",
+    "difficultyLabel": "I Bet You Can't Do This 😏",
+    "text": "Create a shared online album and upload 3 favorite pictures of yourselves."
+  },
+  {
+    "id": "ld_021",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Schedule a virtual watch party tonight where you start a movie at the exact same second."
+  },
+  {
+    "id": "ld_022",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Write a heartfelt, digital letter expressing how much your partner means to you."
+  },
+  {
+    "id": "ld_023",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Send a physical postcard or letter to your partner's address by mail."
+  },
+  {
+    "id": "ld_024",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Plan a virtual date night complete with lighting, music, and dressing up."
+  },
+  {
+    "id": "ld_025",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Record a 2-minute video message telling your partner about your feelings for them."
+  },
+  {
+    "id": "ld_026",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Create a joint bucket list of at least 10 travel destinations you want to explore together."
+  },
+  {
+    "id": "ld_027",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Play an online game together (like chess, word games, or mobile games) for at least 20 minutes."
+  },
+  {
+    "id": "ld_028",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Send your partner a list of 5 things you want to do the next time you hug."
+  },
+  {
+    "id": "ld_029",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Discuss your long-term goals for closing the distance and what timelines look like."
+  },
+  {
+    "id": "ld_030",
+    "pack": "long_distance",
+    "difficulty": "hard",
+    "difficultyLabel": "I Got You 😈",
+    "text": "Create a customized quiz about yourself using a free online tool and send it to them."
+  }
+]
