@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, ArrowRight } from "lucide-react";
 import { soundEffects } from "../utils/soundHelpers";
 import logoImg from "../assets/logo.png";
@@ -11,6 +11,7 @@ interface WelcomeProps {
 
 export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
   const [name, setName] = useState("");
+  const [showInput, setShowInput] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,41 +48,102 @@ export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
         </p>
 
         {/* Polaroid Input Container */}
+        {/* Polaroid Input Container */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white p-6 rounded-3xl border border-neutral-100 shadow-premium glass-panel text-left mb-6"
+          className="bg-white p-6 rounded-3xl border border-neutral-100 shadow-premium glass-panel text-left mb-6 min-h-[290px] flex flex-col justify-center"
         >
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="partner-name" className="block text-xs font-black text-neutral-400 uppercase tracking-widest mb-2">
-                Your Partner's Name
-              </label>
-              <input
-                id="partner-name"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Sarah, David..."
-                className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-2xl py-3.5 px-4 text-sm font-bold text-neutral-800 placeholder-neutral-400 transition-colors focus:bg-white"
-                autoComplete="off"
-                maxLength={20}
-                required
-              />
-            </div>
+          <AnimatePresence mode="wait">
+            {!showInput ? (
+              <motion.div
+                key="desc"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-5"
+              >
+                <div className="space-y-3">
+                  <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest text-center border-b border-neutral-50 pb-2">
+                    How To Play
+                  </h3>
+                  <ul className="text-xs font-semibold text-neutral-600 space-y-3.5 leading-relaxed">
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-romantic-love text-sm leading-none mt-0.5">☀️</span>
+                      <span><strong>Daily Quest:</strong> Complete one special shared challenge together each calendar day.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-romantic-love text-sm leading-none mt-0.5">🎲</span>
+                      <span><strong>Roll Random:</strong> Pick any theme (Silly, Spicy, Deep, etc.) and roll the dice for a prompt.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-romantic-love text-sm leading-none mt-0.5">🔥</span>
+                      <span><strong>Streak &amp; Badges:</strong> Build consistency streaks, unlock achievements, and level up your Rank.</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-romantic-love text-sm leading-none mt-0.5">💬</span>
+                      <span><strong>AI Coach:</strong> Get supportive, coaching, or playful comments back after every completion.</span>
+                    </li>
+                  </ul>
+                </div>
 
-            <button
-              type="submit"
-              disabled={!name.trim()}
-              className={`iso-button-primary w-full flex items-center justify-center gap-2 py-3.5 text-base ${
-                !name.trim() ? "opacity-50 pointer-events-none" : ""
-              }`}
-            >
-              <span>Start Playing</span>
-              <ArrowRight size={18} />
-            </button>
-          </form>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (soundEnabled) {
+                      soundEffects.playClick();
+                    }
+                    setShowInput(true);
+                  }}
+                  className="iso-button-primary w-full flex items-center justify-center gap-2 py-3.5 text-sm"
+                >
+                  <span>Play Game</span>
+                  <ArrowRight size={16} />
+                </button>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="input"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+              >
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div>
+                    <label htmlFor="user-name" className="block text-xs font-black text-neutral-400 uppercase tracking-widest mb-2.5 text-center">
+                      Enter Your Name
+                    </label>
+                    <input
+                      id="user-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. Sarah, David..."
+                      className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-2xl py-3.5 px-4 text-sm font-bold text-neutral-800 placeholder-neutral-400 transition-colors focus:bg-white text-center"
+                      autoComplete="off"
+                      maxLength={20}
+                      required
+                      autoFocus
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={!name.trim()}
+                    className={`iso-button-primary w-full flex items-center justify-center gap-2 py-3.5 text-sm ${
+                      !name.trim() ? "opacity-50 pointer-events-none" : ""
+                    }`}
+                  >
+                    <span>Start Playing</span>
+                    <ArrowRight size={16} />
+                  </button>
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
 
         {/* Footer Credit */}

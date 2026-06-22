@@ -136,7 +136,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <form onSubmit={handleSavePartner} className="space-y-3">
           <div>
             <label className="block text-[10px] font-bold text-neutral-400 uppercase mb-1">
-              Partner's Name
+              Your Name
             </label>
             <div className="flex gap-2">
               <input

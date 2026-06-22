@@ -125,8 +125,9 @@ export const ScreenshotCard: React.FC<ScreenshotCardProps> = ({
             {/* Bottom Polaroid Label Area */}
             <div className="pt-5 pb-1 px-1 flex flex-col items-center justify-center text-center">
               <div className="text-sm font-bold text-neutral-800 flex items-center gap-1">
-                <span>Challenge for you &amp;</span>
-                <span className="text-romantic-love uppercase tracking-wider">{partnerName || "Partner"}</span>
+                <span>Challenge for</span>
+                <span className="text-romantic-love uppercase tracking-wider">{partnerName || "You"}</span>
+                <span>&amp; Partner</span>
                 <span>❤️</span>
               </div>
               

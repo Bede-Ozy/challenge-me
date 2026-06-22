@@ -140,7 +140,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
             className="text-[11px] font-bold text-neutral-400 hover:text-romantic-love transition-colors flex items-center gap-1 py-1"
           >
             <Share2 size={13} />
-            Share with {partnerName || "Partner"} (Screenshot Mode)
+            Share Challenge (Screenshot Mode)
           </button>
         </div>
       </div>
