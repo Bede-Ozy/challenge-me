@@ -68,7 +68,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const lastCompleted = completedChallenges[completedChallenges.length - 1];
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg md:max-w-4xl md:px-0 md:py-8 mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Welcome Header */}
       <div className="flex items-center justify-between">
         <div>

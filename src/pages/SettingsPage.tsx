@@ -111,7 +111,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Title */}
       <div>
         <h2 className="text-2xl font-black text-neutral-800 tracking-tight flex items-center gap-2">
@@ -123,8 +123,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         </p>
       </div>
 
-      {/* 1. Profile Section */}
-      <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        {/* Left Column: Couple Identity & Preferences */}
+        <div className="space-y-6">
+          {/* 1. Profile Section */}
+          <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
         <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest flex items-center gap-1.5">
           <User size={12} className="text-romantic-love" />
           <span>Couple Identity</span>
@@ -198,10 +201,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </label>
           </div>
         </div>
-      </div>
+          </div>
+        </div>
 
-      {/* 3. Export / Import Backup */}
-      <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
+        {/* Right Column: Data Operations & Actions */}
+        <div className="space-y-6">
+          {/* 3. Export / Import Backup */}
+          <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
         <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest flex items-center gap-1.5">
           <Database size={12} className="text-romantic-love" />
           <span>Data Import &amp; Export</span>
@@ -290,6 +296,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <Trash2 size={12} />
             <span>Full Reset Application</span>
           </button>
+        </div>
+          </div>
         </div>
       </div>
 

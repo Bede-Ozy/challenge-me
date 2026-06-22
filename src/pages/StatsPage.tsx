@@ -65,7 +65,7 @@ export const StatsPage: React.FC<StatsPageProps> = ({
   };
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg md:max-w-4xl md:px-0 md:py-8 mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Title */}
       <div>
         <h2 className="text-2xl font-black text-neutral-800 tracking-tight flex items-center gap-2">
@@ -109,12 +109,10 @@ export const StatsPage: React.FC<StatsPageProps> = ({
         </div>
       </div>
 
-      {/* Two Columns Grid for Charts on Desktop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        {/* Left Column: Weekly Tracker & Bar Charts */}
-        <div className="space-y-6">
-          {/* Weekly Activity Checklist (GitHub Commit style row) */}
-          <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-3">
+      {/* Grid for Charts on Desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+        {/* Weekly Activity Checklist (GitHub Commit style row) */}
+        <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-3">
             <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest flex items-center gap-1.5">
               <Activity size={12} className="text-romantic-love" />
               <span>Weekly Streak Tracker</span>
@@ -183,12 +181,9 @@ export const StatsPage: React.FC<StatsPageProps> = ({
               })}
             </div>
           </div>
-        </div>
 
-        {/* Right Column: Difficulty Breakdowns */}
-        <div className="space-y-6">
-          {/* Horizontal Distributions: Difficulty Breakdown */}
-          <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
+        {/* Horizontal Distributions: Difficulty Breakdown */}
+        <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel space-y-4">
             <h3 className="text-xs font-black text-neutral-400 uppercase tracking-widest">
               Difficulty Distributions
             </h3>
@@ -255,7 +250,6 @@ export const StatsPage: React.FC<StatsPageProps> = ({
               </div>
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

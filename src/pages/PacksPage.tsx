@@ -86,7 +86,7 @@ export const PacksPage: React.FC<PacksPageProps> = ({
   };
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg md:max-w-4xl md:px-0 md:py-8 mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Title */}
       <div>
         <h2 className="text-2xl font-black text-neutral-800 tracking-tight flex items-center gap-2">
@@ -99,7 +99,7 @@ export const PacksPage: React.FC<PacksPageProps> = ({
       </div>
 
       {/* Responsive Grid of Packs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {packList.map((pack) => {
           const packData = packsMap[pack.id];
           const totalInPack = packData.challenges.length;

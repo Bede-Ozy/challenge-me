@@ -69,7 +69,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   const overallPercentage = Math.round((unlockedCount / totalAchievements) * 100);
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Header */}
       <div>
         <h2 className="text-2xl font-black text-neutral-800 tracking-tight flex items-center gap-2">
@@ -107,7 +107,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
       </div>
 
       {/* Badges List */}
-      <div className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {achievementList.map((ach) => {
           const isUnlocked = unlockedIds.includes(ach.id);
           const { current, percentage } = getAchievementProgress(ach);

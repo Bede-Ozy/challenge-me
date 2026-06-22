@@ -44,7 +44,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ completedChallenges })
   };
 
   return (
-    <div className="pb-24 pt-4 px-4 max-w-lg md:max-w-4xl md:px-0 md:py-8 mx-auto space-y-6">
+    <div className="pb-24 pt-4 px-4 w-full max-w-lg md:max-w-6xl lg:max-w-7xl xl:max-w-[1400px] md:px-8 md:py-8 mx-auto space-y-6">
       {/* Title */}
       <div>
         <h2 className="text-2xl font-black text-neutral-800 tracking-tight flex items-center gap-2">
@@ -154,7 +154,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ completedChallenges })
       )}
 
       {/* History Items list (Grid on desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredHistory.length > 0 ? (
           filteredHistory.map((item) => {
             const packData = packsMap[item.pack] || { name: "Special Pack", icon: "💕" };
