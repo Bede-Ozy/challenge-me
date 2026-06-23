@@ -28,7 +28,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 }) => {
   const [partnerInput, setPartnerInput] = useState(partnerName);
   const [copied, setCopied] = useState(false);
-  const [importJson, setImportJson] = useState("");
   const [importStatus, setImportStatus] = useState<"idle" | "success" | "error">("idle");
   const [saveSuccess, setSaveSuccess] = useState(false);
 
@@ -48,14 +47,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   const handleExport = () => {
     const data = exportData();
     
-    // Copy to clipboard
-    navigator.clipboard.writeText(data).then(() => {
-      setCopied(true);
-      if (settings.soundEnabled) soundEffects.playClick();
-      setTimeout(() => setCopied(false), 2000);
-    });
-
-    // Also download file
+    // Download backup file
     const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -63,27 +55,41 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     link.download = `challenge_me_backup_${new Date().toISOString().split('T')[0]}.json`;
     link.click();
     URL.revokeObjectURL(url);
+
+    setCopied(true);
+    if (settings.soundEnabled) soundEffects.playComplete();
+    setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleImport = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!importJson.trim()) return;
+  const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
 
-    const success = importData(importJson.trim());
-    if (success) {
-      setImportStatus("success");
-      setImportJson("");
-      if (settings.soundEnabled) soundEffects.playComplete();
-      setTimeout(() => {
-        setImportStatus("idle");
-        // refresh window to reflect import changes perfectly
-        window.location.reload();
-      }, 1500);
-    } else {
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const text = event.target?.result;
+      if (typeof text === "string") {
+        const success = importData(text.trim());
+        if (success) {
+          setImportStatus("success");
+          if (settings.soundEnabled) soundEffects.playComplete();
+          setTimeout(() => {
+            setImportStatus("idle");
+            window.location.reload();
+          }, 1500);
+        } else {
+          setImportStatus("error");
+          if (settings.soundEnabled) soundEffects.playDiceRoll();
+          setTimeout(() => setImportStatus("idle"), 2500);
+        }
+      }
+    };
+    reader.onerror = () => {
       setImportStatus("error");
       if (settings.soundEnabled) soundEffects.playDiceRoll();
       setTimeout(() => setImportStatus("idle"), 2500);
-    }
+    };
+    reader.readAsText(file);
   };
 
   const confirmResetStreak = () => {
@@ -216,47 +222,42 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <div className="space-y-4">
           <div>
             <p className="text-[10px] text-neutral-400 font-semibold mb-2">
-              Export data as a JSON file or copy the backup string to keep a safe copy of your streaks and history.
+              Download your app data as a backup file to keep a safe copy of your streaks, achievements, and history.
             </p>
             <button
               onClick={handleExport}
-              className="w-full bg-neutral-50 border border-neutral-200 hover:bg-neutral-100 text-neutral-700 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full bg-neutral-800 hover:bg-neutral-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-premium"
             >
-              {copied ? <Check size={12} className="text-emerald-500" /> : <Copy size={12} />}
-              <span>{copied ? "Backup Copied &amp; Downloaded!" : "Export App Data"}</span>
+              {copied ? <Check size={12} className="text-emerald-500" /> : <Database size={12} />}
+              <span>{copied ? "Downloaded successfully!" : "Download Backup File"}</span>
             </button>
           </div>
 
           <div className="border-t border-neutral-100 pt-3">
             <label className="block text-[10px] font-bold text-neutral-400 uppercase mb-1.5">
-              Import App Data
+              Restore App Data
             </label>
-            <form onSubmit={handleImport} className="space-y-2">
-              <textarea
-                value={importJson}
-                onChange={(e) => setImportJson(e.target.value)}
-                placeholder="Paste your JSON backup string here..."
-                rows={3}
-                className="w-full bg-neutral-50 border-2 border-neutral-100 rounded-xl p-2.5 text-[10px] font-mono outline-none focus:border-romantic-love focus:bg-white"
-                required
-              />
-              <button
-                type="submit"
-                disabled={!importJson.trim()}
-                className={`w-full bg-neutral-800 hover:bg-neutral-900 text-white font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors ${
-                  !importJson.trim() ? "opacity-50 pointer-events-none" : ""
-                }`}
-              >
+            <div className="space-y-2">
+              <p className="text-[10px] text-neutral-400 font-semibold mb-2">
+                Upload a previously downloaded backup file to restore your progress.
+              </p>
+              <label className="w-full bg-neutral-800 hover:bg-neutral-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer text-center shadow-premium">
                 <Upload size={12} />
-                <span>Import Backup</span>
-              </button>
-            </form>
+                <span>Choose Backup File</span>
+                <input
+                  type="file"
+                  accept=".json"
+                  onChange={handleFileImport}
+                  className="hidden"
+                />
+              </label>
+            </div>
 
             {importStatus === "success" && (
               <p className="text-[10px] text-emerald-600 font-bold mt-1.5">✓ Backup imported successfully! Refreshing...</p>
             )}
             {importStatus === "error" && (
-              <p className="text-[10px] text-red-500 font-bold mt-1.5">✗ Invalid backup file format. Try copying again.</p>
+              <p className="text-[10px] text-red-500 font-bold mt-1.5">✗ Invalid backup file format. Try selecting a different file.</p>
             )}
           </div>
         </div>
