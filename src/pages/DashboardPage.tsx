@@ -151,7 +151,6 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             ) : (
               <DiceRoller 
                 onRoll={() => rollRandomChallenge()} 
-                isRollingDisabled={dailyChallenge ? !dailyChallenge.completed : false}
               />
             )}
           </div>
