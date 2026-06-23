@@ -65,6 +65,14 @@ export const achievementList: AchievementDef[] = [
     targetCount: 10
   },
   {
+    id: "pack_bible_challenge",
+    title: "Faith Partners 🙏",
+    description: "Complete 10 challenges from the Bible Challenge Pack.",
+    icon: "🙏",
+    category: "pack",
+    targetCount: 10
+  },
+  {
     id: "perfect_week",
     title: "Perfect Week 🏆",
     description: "Complete daily challenges for 7 consecutive days.",

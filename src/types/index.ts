@@ -4,7 +4,8 @@ export type ChallengePack =
   | "silly_mode"
   | "long_distance"
   | "married_life"
-  | "spicy_mode";
+  | "spicy_mode"
+  | "bible_challenge";
 
 export interface Challenge {
   id: string;

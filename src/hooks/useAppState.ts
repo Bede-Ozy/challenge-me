@@ -43,11 +43,14 @@ export function useAppState() {
       silly_mode: 0,
       long_distance: 0,
       married_life: 0,
-      spicy_mode: 0
+      spicy_mode: 0,
+      bible_challenge: 0
     },
     difficultyCounts: { easy: 0, medium: 0, hard: 0 }
   });
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isRolling, setIsRolling] = useState(false);
+  const [rollingPack, setRollingPack] = useState<ChallengePack | undefined>(undefined);
 
   // Sync state with localStorage on startup
   useEffect(() => {
@@ -74,8 +77,10 @@ export function useAppState() {
     // Load daily challenge state
     let dailyState = storageService.getDailyChallengeState();
     
-    // If daily challenge is for a past date, initialize today's daily challenge
-    if (!dailyState || dailyState.date !== todayStr) {
+    const allowedDailyPacks = ["new_relationship", "deep_conversations", "silly_mode"];
+    
+    // If daily challenge is for a past date or is from a pack that is not allowed for daily challenges, initialize today's daily challenge
+    if (!dailyState || dailyState.date !== todayStr || !allowedDailyPacks.includes(dailyState.challenge.pack)) {
       const todayChallenge = gameEngine.getDailyChallenge(todayStr);
       
       // Check if this challenge was already completed in history for today's date
@@ -123,25 +128,32 @@ export function useAppState() {
 
   // Roll a new random challenge
   const rollRandomChallenge = useCallback((packFilter?: ChallengePack) => {
-    const currentId = randomChallenge?.id;
-    const rolled = gameEngine.rollRandomChallenge(currentId, packFilter);
-    
-    // Update stats rolls count
-    setStatisticsState(prev => {
-      const updated = {
-        ...prev,
-        randomRolls: prev.randomRolls + 1
-      };
-      storageService.setStatistics(updated);
-      return updated;
-    });
-
-    storageService.setRandomChallenge(rolled);
-    setRandomChallengeState(rolled);
+    setIsRolling(true);
+    setRollingPack(packFilter);
     
     if (settings.soundEnabled) {
       soundEffects.playDiceRoll();
     }
+
+    setTimeout(() => {
+      const currentId = randomChallenge?.id;
+      const rolled = gameEngine.rollRandomChallenge(currentId, packFilter);
+      
+      // Update stats rolls count
+      setStatisticsState(prev => {
+        const updated = {
+          ...prev,
+          randomRolls: prev.randomRolls + 1
+        };
+        storageService.setStatistics(updated);
+        return updated;
+      });
+
+      storageService.setRandomChallenge(rolled);
+      setRandomChallengeState(rolled);
+      setIsRolling(false);
+      setRollingPack(undefined);
+    }, 1200);
   }, [randomChallenge, settings.soundEnabled]);
 
   // Complete a challenge
@@ -276,7 +288,8 @@ export function useAppState() {
         silly_mode: 0,
         long_distance: 0,
         married_life: 0,
-        spicy_mode: 0
+        spicy_mode: 0,
+        bible_challenge: 0
       },
       difficultyCounts: { easy: 0, medium: 0, hard: 0 }
     };
@@ -334,7 +347,8 @@ export function useAppState() {
         silly_mode: 0,
         long_distance: 0,
         married_life: 0,
-        spicy_mode: 0
+        spicy_mode: 0,
+        bible_challenge: 0
       },
       difficultyCounts: { easy: 0, medium: 0, hard: 0 }
     });
@@ -380,6 +394,8 @@ export function useAppState() {
     clearHistory,
     resetApp,
     exportData,
-    importData
+    importData,
+    isRolling,
+    rollingPack
   };
 }

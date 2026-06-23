@@ -2,6 +2,7 @@ import React from "react";
 import { BarChart2, Flame, Sparkles, Heart, Activity } from "lucide-react";
 import { CompletedChallenge, Statistics, StreakData } from "../types";
 import { packsMap } from "../services/gameEngine";
+import { PackIcon } from "../components/PackIcon";
 
 interface StatsPageProps {
   completedChallenges: CompletedChallenge[];
@@ -61,7 +62,8 @@ export const StatsPage: React.FC<StatsPageProps> = ({
     silly_mode: "bg-amber-400",
     long_distance: "bg-purple-400",
     married_life: "bg-teal-400",
-    spicy_mode: "bg-red-400"
+    spicy_mode: "bg-red-400",
+    bible_challenge: "bg-emerald-400"
   };
 
   return (
@@ -162,7 +164,9 @@ export const StatsPage: React.FC<StatsPageProps> = ({
                     />
 
                     {/* Emoji Label */}
-                    <span className="text-base mt-2 select-none">{packData.icon}</span>
+                    <span className="mt-2 select-none">
+                      <PackIcon pack={key} size={16} />
+                    </span>
                   </div>
                 );
               })}
@@ -174,7 +178,7 @@ export const StatsPage: React.FC<StatsPageProps> = ({
                 const packData = packsMap[key];
                 return (
                   <div key={key} className="flex items-center gap-1.5">
-                    <span className={`w-2.5 h-2.5 rounded-full ${packColors[key]}`} />
+                    <PackIcon pack={key} size={12} />
                     <span className="truncate">{packData.name}: {statistics.packCounts[key]}</span>
                   </div>
                 );

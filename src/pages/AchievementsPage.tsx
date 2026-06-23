@@ -1,7 +1,8 @@
 import React from "react";
-import { Award, Lock, Sparkles, CheckCircle2 } from "lucide-react";
+import { Award, Lock, Sparkles, CheckCircle2, Trophy } from "lucide-react";
 import { CompletedChallenge, StreakData } from "../types";
 import { achievementList, AchievementDef } from "../data/achievements";
+import { AchievementIcon } from "../components/AchievementIcon";
 
 interface AchievementsPageProps {
   unlockedIds: string[];
@@ -18,6 +19,7 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
   const randomCompleted = completedChallenges.filter(c => c.type === 'random').length;
   const nrCount = completedChallenges.filter(c => c.pack === 'new_relationship').length;
   const smCount = completedChallenges.filter(c => c.pack === 'silly_mode').length;
+  const bcCount = completedChallenges.filter(c => c.pack === 'bible_challenge').length;
 
   // Calculates current counts for each achievement progress metrics
   const getAchievementProgress = (ach: AchievementDef): { current: number, percentage: number } => {
@@ -46,6 +48,9 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
         break;
       case "pack_silly_mode":
         current = smCount;
+        break;
+      case "pack_bible_challenge":
+        current = bcCount;
         break;
       case "completed_100":
         current = totalCompleted;
@@ -81,11 +86,10 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
         </p>
       </div>
 
-      {/* Progress Header Box */}
       <div className="bg-white rounded-3xl p-5 border border-neutral-100 shadow-premium glass-panel flex items-center gap-4">
         {/* Giant Trophy Icon */}
-        <div className="w-16 h-16 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0 text-3xl shadow-sm">
-          🏆
+        <div className="w-16 h-16 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0 shadow-sm">
+          <Trophy size={32} className="text-amber-500" />
         </div>
         
         <div className="flex-1 space-y-1">
@@ -129,12 +133,12 @@ export const AchievementsPage: React.FC<AchievementsPageProps> = ({
               )}
 
               {/* Badge Icon Badge Circle */}
-              <div className={`w-14 h-14 rounded-full flex items-center justify-center text-3xl shrink-0 border-2 select-none ${
+              <div className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 border-2 select-none ${
                 isUnlocked 
                   ? "bg-gradient-to-tr from-amber-400 to-yellow-300 text-white border-amber-200 shadow-romantic" 
                   : "bg-neutral-50 text-neutral-300 border-neutral-200"
               }`}>
-                {isUnlocked ? ach.icon.split(' ')[0] : <Lock size={20} className="text-neutral-300" />}
+                {isUnlocked ? <AchievementIcon id={ach.id} size={28} className="text-white" /> : <Lock size={20} className="text-neutral-300" />}
               </div>
 
               {/* Content */}

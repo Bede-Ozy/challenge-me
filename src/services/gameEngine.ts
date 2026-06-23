@@ -9,6 +9,7 @@ import sillyModeRaw from "../data/packs/silly_mode.json";
 import longDistanceRaw from "../data/packs/long_distance.json";
 import marriedLifeRaw from "../data/packs/married_life.json";
 import spicyModeRaw from "../data/packs/spicy_mode.json";
+import bibleChallengeRaw from "../data/packs/bible_challenge.json";
 
 // Cast raw datasets
 const newRelationship = newRelationshipRaw as Challenge[];
@@ -17,6 +18,7 @@ const sillyMode = sillyModeRaw as Challenge[];
 const longDistance = longDistanceRaw as Challenge[];
 const marriedLife = marriedLifeRaw as Challenge[];
 const spicyMode = spicyModeRaw as Challenge[];
+const bibleChallenge = bibleChallengeRaw as Challenge[];
 
 export const allChallenges: Challenge[] = [
   ...newRelationship,
@@ -24,7 +26,14 @@ export const allChallenges: Challenge[] = [
   ...sillyMode,
   ...longDistance,
   ...marriedLife,
-  ...spicyMode
+  ...spicyMode,
+  ...bibleChallenge
+];
+
+export const dailyChallengePool: Challenge[] = [
+  ...newRelationship,
+  ...deepConversations,
+  ...sillyMode
 ];
 
 export const packsMap: Record<ChallengePack, { name: string, icon: string, challenges: Challenge[] }> = {
@@ -33,7 +42,8 @@ export const packsMap: Record<ChallengePack, { name: string, icon: string, chall
   silly_mode: { name: "Silly Mode", icon: "😂", challenges: sillyMode },
   long_distance: { name: "Long Distance", icon: "✈️", challenges: longDistance },
   married_life: { name: "Married Life", icon: "💍", challenges: marriedLife },
-  spicy_mode: { name: "Spicy Mode", icon: "🔥", challenges: spicyMode }
+  spicy_mode: { name: "Spicy Mode", icon: "🔥", challenges: spicyMode },
+  bible_challenge: { name: "Bible Challenge", icon: "🙏", challenges: bibleChallenge }
 };
 
 // Date utilities
@@ -74,16 +84,13 @@ export const gameEngine = {
   // Deterministic daily challenge based on today's date
   getDailyChallenge(dateStr: string): Challenge {
     const hash = hashString(dateStr);
-    const index = hash % allChallenges.length;
-    return allChallenges[index];
+    const index = hash % dailyChallengePool.length;
+    return dailyChallengePool[index];
   },
 
   // Generates a random challenge from a specific pack or all packs
   rollRandomChallenge(currentRandomId?: string, packFilter?: ChallengePack): Challenge {
-    let pool = allChallenges;
-    if (packFilter) {
-      pool = pool.filter(c => c.pack === packFilter);
-    }
+    let pool = packFilter ? allChallenges.filter(c => c.pack === packFilter) : dailyChallengePool;
     
     // Avoid picking the same challenge if possible
     let filteredPool = pool.filter(c => c.id !== currentRandomId);
@@ -230,6 +237,10 @@ export const gameEngine = {
     const smCount = completed.filter(c => c.pack === 'silly_mode').length;
     if (smCount >= 10) checkAndUnlock("pack_silly_mode");
 
+    // 🙏 Completed Bible Challenge Pack (10 challenges)
+    const bcCount = completed.filter(c => c.pack === 'bible_challenge').length;
+    if (bcCount >= 10) checkAndUnlock("pack_bible_challenge");
+
     const currentAchievements = [...currentUnlocked, ...newlyUnlocked];
     
     return {
@@ -251,7 +262,8 @@ export const gameEngine = {
         silly_mode: 0,
         long_distance: 0,
         married_life: 0,
-        spicy_mode: 0
+        spicy_mode: 0,
+        bible_challenge: 0
       },
       difficultyCounts: {
         easy: 0,

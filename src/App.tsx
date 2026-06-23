@@ -33,7 +33,9 @@ function App() {
     clearHistory,
     resetApp,
     exportData,
-    importData
+    importData,
+    isRolling,
+    rollingPack
   } = useAppState();
 
   const [currentTab, setCurrentTab] = useState<string>("dashboard");
@@ -94,6 +96,8 @@ function App() {
                 aiComment: comment
               });
             }}
+            isRolling={isRolling}
+            rollingPack={rollingPack}
           />
         );
       case "packs":

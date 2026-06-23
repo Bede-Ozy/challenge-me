@@ -5,7 +5,9 @@ import { Challenge, CompletedChallenge, StreakData, Statistics, ChallengePack } 
 import { gameEngine, packsMap } from "../services/gameEngine";
 import { ChallengeCard } from "../components/ChallengeCard";
 import { DiceRoller } from "../components/DiceRoller";
+import { ChallengeCardRolling } from "../components/ChallengeCardRolling";
 import { AIResponse } from "../data/aiResponses";
+import { RankIcon } from "../components/RankIcon";
 
 interface DashboardPageProps {
   partnerName: string;
@@ -19,6 +21,8 @@ interface DashboardPageProps {
   completeChallenge: (challenge: Challenge, type: "daily" | "random") => { newlyUnlockedAchievements: string[], aiComment: AIResponse };
   onScreenshotMode: (challenge: Challenge) => void;
   onShowCelebration: (challengeText: string, isDaily: boolean, aiComment: AIResponse) => void;
+  isRolling: boolean;
+  rollingPack?: ChallengePack;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
@@ -32,7 +36,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   rollRandomChallenge,
   completeChallenge,
   onScreenshotMode,
-  onShowCelebration
+  onShowCelebration,
+  isRolling,
+  rollingPack
 }) => {
   const [countdown, setCountdown] = useState<string>("");
   const rank = gameEngine.getRelationshipRank(streakData.currentStreak);
@@ -126,7 +132,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <span>🎲 Roll Random Challenge</span>
             </h3>
 
-            {randomChallenge ? (
+            {isRolling ? (
+              <ChallengeCardRolling pack={rollingPack} />
+            ) : randomChallenge ? (
               <div className="space-y-3">
                 <ChallengeCard
                   challenge={randomChallenge}
@@ -157,7 +165,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <div className="grid grid-cols-2 gap-4">
               {/* Rank Badge */}
               <div className="col-span-2 border-b border-neutral-100 pb-3 flex items-center gap-3">
-                <span className="text-3xl animate-float-slow select-none">{rank.icon}</span>
+                <RankIcon label={rank.label} size={36} className="animate-float-slow select-none" />
                 <div>
                   <div className="text-[10px] font-black text-neutral-400 uppercase tracking-widest leading-none">Relationship Rank</div>
                   <div className="text-base font-black text-neutral-800 mt-1 leading-none">{rank.label}</div>

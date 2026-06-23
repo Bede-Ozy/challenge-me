@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { History, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import { CompletedChallenge, ChallengePack } from "../types";
 import { packsMap } from "../services/gameEngine";
+import { PackIcon } from "../components/PackIcon";
 
 interface HistoryPageProps {
   completedChallenges: CompletedChallenge[];
@@ -100,6 +101,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ completedChallenges })
                 <option value="silly_mode">Silly Mode</option>
                 <option value="long_distance">Long Distance</option>
                 <option value="married_life">Married Life</option>
+                <option value="bible_challenge">Bible Challenge</option>
                 <option value="spicy_mode">Spicy Mode</option>
               </select>
             </div>
@@ -166,7 +168,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({ completedChallenges })
                 {/* Meta details */}
                 <div className="flex justify-between items-center text-[10px] font-bold text-neutral-400 uppercase tracking-wider">
                   <div className="flex items-center gap-1">
-                    <span>{packData.icon}</span>
+                    <PackIcon pack={item.pack} size={12} />
                     <span className="truncate max-w-[120px]">{packData.name}</span>
                     <span>•</span>
                     <span className={item.type === 'daily' ? 'text-rose-500 font-extrabold' : 'text-indigo-500 font-extrabold'}>

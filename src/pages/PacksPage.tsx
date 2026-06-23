@@ -3,6 +3,7 @@ import { Compass, Play, CheckCircle } from "lucide-react";
 import { ChallengePack, CompletedChallenge, Challenge } from "../types";
 import { packsMap } from "../services/gameEngine";
 import { soundEffects } from "../utils/soundHelpers";
+import { PackIcon } from "../components/PackIcon";
 
 interface PacksPageProps {
   completedChallenges: CompletedChallenge[];
@@ -68,6 +69,14 @@ export const PacksPage: React.FC<PacksPageProps> = ({
       btnShadow: "shadow-[0_4px_0_0_#0f766e]"
     },
     {
+      id: "bible_challenge",
+      name: "Bible Challenge",
+      description: "Reflect on scriptures and pray together to strengthen your spiritual bond.",
+      icon: "🙏",
+      colorClass: "bg-gradient-to-tr from-emerald-500 to-teal-400 text-white",
+      btnShadow: "shadow-[0_4px_0_0_#047857]"
+    },
+    {
       id: "spicy_mode",
       name: "Spicy Mode",
       description: "Flirty compliments and romantic date plans (relationship-safe).",
@@ -120,8 +129,8 @@ export const PacksPage: React.FC<PacksPageProps> = ({
             >
               {/* Top Row: Title, Icon, Desc */}
               <div className="flex gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-center justify-center text-3xl shrink-0 shadow-sm">
-                  {pack.icon}
+                <div className="w-14 h-14 rounded-2xl bg-neutral-50 border border-neutral-100 flex items-center justify-center shrink-0 shadow-sm">
+                  <PackIcon pack={pack.id} size={30} />
                 </div>
                 <div>
                   <h3 className="font-black text-neutral-800 text-base leading-none">
@@ -152,6 +161,7 @@ export const PacksPage: React.FC<PacksPageProps> = ({
                       pack.id === "silly_mode" ? "from-amber-400 to-orange-400" :
                       pack.id === "long_distance" ? "from-purple-400 to-indigo-400" :
                       pack.id === "married_life" ? "from-teal-400 to-emerald-400" :
+                      pack.id === "bible_challenge" ? "from-emerald-400 to-teal-400" :
                       "from-red-400 to-rose-400"
                     }`}
                     style={{ width: `${completionPercentage}%` }}

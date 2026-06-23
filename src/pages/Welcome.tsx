@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, Heart, Sun, Dices, Flame } from "lucide-react";
 import { soundEffects } from "../utils/soundHelpers";
 import logoImg from "../assets/logo.png";
 
@@ -40,8 +40,8 @@ export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
         </motion.div>
 
         {/* Text Headers */}
-        <h1 className="text-3xl font-black text-neutral-800 tracking-tight mb-2">
-          Challenge Me <span className="text-romantic-love">❤️</span>
+        <h1 className="text-3xl font-black text-neutral-800 tracking-tight mb-2 flex items-center justify-center gap-1.5">
+          Challenge Me <Heart size={28} className="text-romantic-love fill-romantic-love" />
         </h1>
         <p className="text-sm font-semibold text-neutral-500 max-w-[280px] mx-auto mb-8">
           Small challenges. Stronger relationships.
@@ -71,19 +71,19 @@ export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
                   </h3>
                   <ul className="text-xs font-semibold text-neutral-600 space-y-3.5 leading-relaxed">
                     <li className="flex items-start gap-2.5">
-                      <span className="text-romantic-love text-sm leading-none mt-0.5">☀️</span>
+                      <Sun size={15} className="text-amber-500 fill-amber-500/10 shrink-0 mt-0.5" />
                       <span><strong>Daily Quest:</strong> Complete one special shared challenge together each calendar day.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <span className="text-romantic-love text-sm leading-none mt-0.5">🎲</span>
+                      <Dices size={15} className="text-indigo-500 shrink-0 mt-0.5" />
                       <span><strong>Roll Random:</strong> Pick any theme (Silly, Spicy, Deep, etc.) and roll the dice for a prompt.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <span className="text-romantic-love text-sm leading-none mt-0.5">🔥</span>
+                      <Flame size={15} className="text-orange-500 fill-orange-500/10 shrink-0 mt-0.5" />
                       <span><strong>Streak &amp; Badges:</strong> Build consistency streaks, unlock achievements, and level up your Rank.</span>
                     </li>
                     <li className="flex items-start gap-2.5">
-                      <span className="text-romantic-love text-sm leading-none mt-0.5">💬</span>
+                      <Sparkles size={15} className="text-rose-500 shrink-0 mt-0.5" />
                       <span><strong>AI Coach:</strong> Get supportive, coaching, or playful comments back after every completion.</span>
                     </li>
                   </ul>

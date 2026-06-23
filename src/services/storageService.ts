@@ -46,7 +46,8 @@ const DEFAULT_STATS: Statistics = {
     silly_mode: 0,
     long_distance: 0,
     married_life: 0,
-    spicy_mode: 0
+    spicy_mode: 0,
+    bible_challenge: 0
   },
   difficultyCounts: {
     easy: 0,

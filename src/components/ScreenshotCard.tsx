@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Calendar, X } from "lucide-react";
 import { Challenge } from "../types";
 import { packsMap } from "../services/gameEngine";
+import { PackIcon } from "./PackIcon";
 
 interface ScreenshotCardProps {
   challenge: Challenge;
@@ -50,6 +51,8 @@ export const ScreenshotCard: React.FC<ScreenshotCardProps> = ({
         return "from-purple-500 to-indigo-400";
       case "married_life":
         return "from-teal-500 to-emerald-400";
+      case "bible_challenge":
+        return "from-emerald-500 to-teal-400";
       case "spicy_mode":
         return "from-red-500 to-rose-500";
       default:
@@ -95,7 +98,7 @@ export const ScreenshotCard: React.FC<ScreenshotCardProps> = ({
               <div className="relative z-10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold">
-                    <span>{packInfo.icon}</span>
+                    <PackIcon pack={challenge.pack} size={14} className="text-white" />
                     <span>{packInfo.name}</span>
                   </div>
                   

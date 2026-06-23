@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Sparkles, Share2, Check, RefreshCw } from "lucide-react";
 import { Challenge, ChallengePack } from "../types";
 import { packsMap } from "../services/gameEngine";
+import { PackIcon } from "./PackIcon";
 
 interface ChallengeCardProps {
   challenge: Challenge;
@@ -48,6 +49,8 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
         return "from-purple-500 to-indigo-400";
       case "married_life":
         return "from-teal-500 to-emerald-400";
+      case "bible_challenge":
+        return "from-emerald-500 to-teal-400";
       case "spicy_mode":
         return "from-red-500 to-rose-500";
     }
@@ -69,7 +72,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
         {/* Top meta data rows */}
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">{packInfo.icon}</span>
+            <PackIcon pack={challenge.pack} size={24} />
             <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider">
               {packInfo.name}
             </span>
