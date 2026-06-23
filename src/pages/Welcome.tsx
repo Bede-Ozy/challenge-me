@@ -5,22 +5,23 @@ import { soundEffects } from "../utils/soundHelpers";
 import logoImg from "../assets/logo.png";
 
 interface WelcomeProps {
-  onStart: (partnerName: string) => void;
+  onStart: (userName: string, partnerName: string) => void;
   soundEnabled: boolean;
 }
 
 export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
-  const [name, setName] = useState("");
+  const [userName, setUserName] = useState("");
+  const [partnerName, setPartnerName] = useState("");
   const [showInput, setShowInput] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!userName.trim()) return;
 
     if (soundEnabled) {
       soundEffects.playClick();
     }
-    onStart(name.trim());
+    onStart(userName.trim(), partnerName.trim());
   };
 
   return (
@@ -111,30 +112,48 @@ export const Welcome: React.FC<WelcomeProps> = ({ onStart, soundEnabled }) => {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label htmlFor="user-name" className="block text-xs font-black text-neutral-400 uppercase tracking-widest mb-2.5 text-center">
-                      Enter Your Name
-                    </label>
-                    <input
-                      id="user-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Sarah, David..."
-                      className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-2xl py-3.5 px-4 text-sm font-bold text-neutral-800 placeholder-neutral-400 transition-colors focus:bg-white text-center"
-                      autoComplete="off"
-                      maxLength={20}
-                      required
-                      autoFocus
-                    />
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-3">
+                    <div>
+                      <label htmlFor="user-name" className="block text-[10px] font-black text-neutral-400 uppercase tracking-widest mb-1 text-center">
+                        Enter Your Name
+                      </label>
+                      <input
+                        id="user-name"
+                        type="text"
+                        value={userName}
+                        onChange={(e) => setUserName(e.target.value)}
+                        placeholder="e.g. Sarah..."
+                        className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-2xl py-3 px-4 text-xs font-bold text-neutral-800 placeholder-neutral-400 transition-colors focus:bg-white text-center"
+                        autoComplete="off"
+                        maxLength={20}
+                        required
+                        autoFocus
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="partner-name" className="block text-[10px] font-black text-neutral-400 uppercase tracking-widest mb-1 text-center">
+                        Enter Partner's Name <span className="text-[9px] font-normal text-neutral-400 lowercase">(optional)</span>
+                      </label>
+                      <input
+                        id="partner-name"
+                        type="text"
+                        value={partnerName}
+                        onChange={(e) => setPartnerName(e.target.value)}
+                        placeholder="e.g. David..."
+                        className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-2xl py-3 px-4 text-xs font-bold text-neutral-800 placeholder-neutral-400 transition-colors focus:bg-white text-center"
+                        autoComplete="off"
+                        maxLength={20}
+                      />
+                    </div>
                   </div>
 
                   <button
                     type="submit"
-                    disabled={!name.trim()}
+                    disabled={!userName.trim()}
                     className={`iso-button-primary w-full flex items-center justify-center gap-2 py-3.5 text-sm ${
-                      !name.trim() ? "opacity-50 pointer-events-none" : ""
+                      !userName.trim() ? "opacity-50 pointer-events-none" : ""
                     }`}
                   >
                     <span>Start Playing</span>

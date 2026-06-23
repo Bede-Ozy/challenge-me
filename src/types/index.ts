@@ -49,6 +49,7 @@ export interface Statistics {
 }
 
 export interface UserSettings {
+  userName: string;
   partnerName: string;
   soundEnabled: boolean;
   animationsEnabled: boolean;
@@ -73,6 +74,7 @@ export interface Achievement {
 }
 
 export interface AppState {
+  userName: string;
   partnerName: string;
   settings: UserSettings;
   dailyChallenge: DailyChallengeState | null;

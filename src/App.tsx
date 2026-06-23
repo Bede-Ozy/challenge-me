@@ -17,6 +17,7 @@ import { AIResponse } from "./data/aiResponses";
 function App() {
   const {
     isLoaded,
+    userName,
     partnerName,
     settings,
     dailyChallenge,
@@ -25,6 +26,7 @@ function App() {
     streakData,
     achievements,
     statistics,
+    setUserName,
     setPartnerName,
     updateSettings,
     rollRandomChallenge,
@@ -62,11 +64,14 @@ function App() {
     );
   }
 
-  // 1. If no partner name registered, launch the onboarding layout
-  if (!partnerName) {
+  // 1. If no user name registered, launch the onboarding layout
+  if (!userName) {
     return (
       <Welcome 
-        onStart={setPartnerName} 
+        onStart={(uName, pName) => {
+          setUserName(uName);
+          setPartnerName(pName);
+        }} 
         soundEnabled={settings.soundEnabled} 
       />
     );
@@ -78,6 +83,7 @@ function App() {
       case "dashboard":
         return (
           <DashboardPage
+            userName={userName}
             partnerName={partnerName}
             dailyChallenge={dailyChallenge}
             randomChallenge={randomChallenge}
@@ -132,8 +138,10 @@ function App() {
       case "settings":
         return (
           <SettingsPage
+            userName={userName}
             partnerName={partnerName}
             settings={settings}
+            setUserName={setUserName}
             setPartnerName={setPartnerName}
             updateSettings={updateSettings}
             resetStreak={resetStreak}
@@ -205,6 +213,7 @@ function App() {
       {/* Screenshot Frame Modal */}
       <ScreenshotCard
         challenge={screenshotChallenge!}
+        userName={userName}
         partnerName={partnerName}
         isOpen={screenshotChallenge !== null}
         onClose={() => setScreenshotChallenge(null)}

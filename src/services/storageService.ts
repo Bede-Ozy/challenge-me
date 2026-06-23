@@ -9,6 +9,7 @@ import {
 } from "../types";
 
 const KEYS = {
+  USER: "challenge_me_user",
   PARTNER: "challenge_me_partner",
   SETTINGS: "challenge_me_settings",
   DAILY_CHALLENGE: "challenge_me_daily_challenge",
@@ -21,6 +22,7 @@ const KEYS = {
 };
 
 const DEFAULT_SETTINGS: UserSettings = {
+  userName: "",
   partnerName: "",
   soundEnabled: true,
   animationsEnabled: true
@@ -57,6 +59,14 @@ const DEFAULT_STATS: Statistics = {
 };
 
 export const storageService = {
+  getUserName(): string {
+    return localStorage.getItem(KEYS.USER) || "";
+  },
+
+  setUserName(name: string): void {
+    localStorage.setItem(KEYS.USER, name.trim());
+  },
+
   getPartnerName(): string {
     return localStorage.getItem(KEYS.PARTNER) || "";
   },
@@ -193,6 +203,7 @@ export const storageService = {
   // Export full AppState to JSON string
   exportData(): string {
     const data: AppState = {
+      userName: this.getUserName(),
       partnerName: this.getPartnerName(),
       settings: this.getSettings(),
       dailyChallenge: this.getDailyChallengeState(),
@@ -211,6 +222,7 @@ export const storageService = {
     try {
       const data = JSON.parse(jsonString) as Partial<AppState>;
       
+      if (data.userName !== undefined) this.setUserName(data.userName);
       if (data.partnerName !== undefined) this.setPartnerName(data.partnerName);
       if (data.settings !== undefined) this.setSettings(data.settings);
       if (data.dailyChallenge !== undefined) this.setDailyChallengeState(data.dailyChallenge);
@@ -230,6 +242,7 @@ export const storageService = {
 
   // Reset all application data
   clearAllData(): void {
+    localStorage.removeItem(KEYS.USER);
     localStorage.removeItem(KEYS.PARTNER);
     localStorage.removeItem(KEYS.SETTINGS);
     localStorage.removeItem(KEYS.DAILY_CHALLENGE);

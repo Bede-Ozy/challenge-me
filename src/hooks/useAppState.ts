@@ -14,8 +14,10 @@ import { getAIResponse, AIResponse } from "../data/aiResponses";
 import { soundEffects } from "../utils/soundHelpers";
 
 export function useAppState() {
+  const [userName, setUserNameState] = useState<string>("");
   const [partnerName, setPartnerNameState] = useState<string>("");
   const [settings, setSettingsState] = useState<UserSettings>({
+    userName: "",
     partnerName: "",
     soundEnabled: true,
     animationsEnabled: true
@@ -54,6 +56,7 @@ export function useAppState() {
 
   // Sync state with localStorage on startup
   useEffect(() => {
+    const uName = storageService.getUserName();
     const pName = storageService.getPartnerName();
     const sets = storageService.getSettings();
     const streak = storageService.getStreakData();
@@ -62,6 +65,7 @@ export function useAppState() {
     const rand = storageService.getRandomChallenge();
     const stats = storageService.getStatistics();
     
+    setUserNameState(uName);
     setPartnerNameState(pName);
     setSettingsState(sets);
     setCompletedChallengesState(history);
@@ -109,6 +113,12 @@ export function useAppState() {
     storageService.setStatistics(recalculatedStats);
     
     setIsLoaded(true);
+  }, []);
+
+  // Update User Name
+  const setUserName = useCallback((name: string) => {
+    storageService.setUserName(name);
+    setUserNameState(name);
   }, []);
 
   // Update Partner Name
@@ -318,8 +328,10 @@ export function useAppState() {
   // Full reset
   const resetApp = useCallback(() => {
     storageService.clearAllData();
+    setUserNameState("");
     setPartnerNameState("");
     setSettingsState({
+      userName: "",
       partnerName: "",
       soundEnabled: true,
       animationsEnabled: true
@@ -364,6 +376,7 @@ export function useAppState() {
     const success = storageService.importData(json);
     if (success) {
       // Reload states
+      setUserNameState(storageService.getUserName());
       setPartnerNameState(storageService.getPartnerName());
       setSettingsState(storageService.getSettings());
       setDailyChallengeState(storageService.getDailyChallengeState());
@@ -378,6 +391,7 @@ export function useAppState() {
 
   return {
     isLoaded,
+    userName,
     partnerName,
     settings,
     dailyChallenge,
@@ -386,6 +400,7 @@ export function useAppState() {
     streakData,
     achievements,
     statistics,
+    setUserName,
     setPartnerName,
     updateSettings,
     rollRandomChallenge,

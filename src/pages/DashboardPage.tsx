@@ -10,6 +10,7 @@ import { AIResponse } from "../data/aiResponses";
 import { RankIcon } from "../components/RankIcon";
 
 interface DashboardPageProps {
+  userName: string;
   partnerName: string;
   dailyChallenge: { challenge: Challenge, date: string, completed: boolean } | null;
   randomChallenge: Challenge | null;
@@ -26,6 +27,7 @@ interface DashboardPageProps {
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
+  userName,
   partnerName,
   dailyChallenge,
   randomChallenge,
@@ -79,10 +81,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-black text-neutral-800 tracking-tight leading-tight">
-            Hello {partnerName || "Partner"} 👋
+            Hello {userName || "Player"} 👋
           </h2>
           <p className="text-xs text-neutral-500 font-semibold uppercase tracking-wider mt-0.5">
-            Small efforts. Stronger bonds.
+            {partnerName ? `Challenging ${partnerName} today ❤️` : "Small efforts. Stronger bonds."}
           </p>
         </div>
         

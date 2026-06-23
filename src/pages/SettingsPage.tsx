@@ -4,8 +4,10 @@ import { UserSettings } from "../types";
 import { soundEffects } from "../utils/soundHelpers";
 
 interface SettingsPageProps {
+  userName: string;
   partnerName: string;
   settings: UserSettings;
+  setUserName: (name: string) => void;
   setPartnerName: (name: string) => void;
   updateSettings: (settings: Partial<UserSettings>) => void;
   resetStreak: () => void;
@@ -16,8 +18,10 @@ interface SettingsPageProps {
 }
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({
+  userName,
   partnerName,
   settings,
+  setUserName,
   setPartnerName,
   updateSettings,
   resetStreak,
@@ -26,15 +30,17 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   exportData,
   importData
 }) => {
+  const [userInput, setUserInput] = useState(userName);
   const [partnerInput, setPartnerInput] = useState(partnerName);
   const [copied, setCopied] = useState(false);
   const [importStatus, setImportStatus] = useState<"idle" | "success" | "error">("idle");
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  const handleSavePartner = (e: React.FormEvent) => {
+  const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!partnerInput.trim()) return;
+    if (!userInput.trim()) return;
     
+    setUserName(userInput.trim());
     setPartnerName(partnerInput.trim());
     setSaveSuccess(true);
     if (settings.soundEnabled) soundEffects.playComplete();
@@ -139,29 +145,43 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           <span>Couple Identity</span>
         </h3>
         
-        <form onSubmit={handleSavePartner} className="space-y-3">
+        <form onSubmit={handleSaveProfile} className="space-y-4">
           <div>
             <label className="block text-[10px] font-bold text-neutral-400 uppercase mb-1">
               Your Name
             </label>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={partnerInput}
-                onChange={(e) => setPartnerInput(e.target.value)}
-                maxLength={20}
-                className="flex-1 bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-xl py-2 px-3 text-xs font-bold text-neutral-700 placeholder-neutral-400 focus:bg-white"
-                required
-              />
-              <button
-                type="submit"
-                className="bg-neutral-800 hover:bg-neutral-900 text-white rounded-xl px-4 py-2 text-xs font-bold flex items-center gap-1 transition-colors"
-              >
-                <Save size={12} />
-                <span>{saveSuccess ? "Saved!" : "Save"}</span>
-              </button>
-            </div>
+            <input
+              type="text"
+              value={userInput}
+              onChange={(e) => setUserInput(e.target.value)}
+              maxLength={20}
+              className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-xl py-2 px-3 text-xs font-bold text-neutral-700 placeholder-neutral-400 focus:bg-white"
+              required
+            />
           </div>
+          
+          <div>
+            <label className="block text-[10px] font-bold text-neutral-400 uppercase mb-1">
+              Partner's Name
+            </label>
+            <input
+              type="text"
+              value={partnerInput}
+              onChange={(e) => setPartnerInput(e.target.value)}
+              maxLength={20}
+              placeholder="e.g. David (optional)"
+              className="w-full bg-neutral-50 border-2 border-neutral-100 focus:border-romantic-love outline-none rounded-xl py-2 px-3 text-xs font-bold text-neutral-700 placeholder-neutral-400 focus:bg-white"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={!userInput.trim()}
+            className="w-full bg-neutral-800 hover:bg-neutral-900 text-white rounded-xl py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-premium"
+          >
+            <Save size={12} />
+            <span>{saveSuccess ? "Saved Successfully!" : "Save Profile"}</span>
+          </button>
         </form>
       </div>
 
